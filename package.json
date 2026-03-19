@@ -1,0 +1,17 @@
+{
+  "name": "mbie",
+  "version": "1.0.0",
+  "description": "Multimodal Behavioral Intelligence Engine — monorepo root",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm start\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "test": "cd backend && npm test && cd ../frontend && npm test -- --watchAll=false"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

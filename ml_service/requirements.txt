@@ -1,0 +1,13 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+mediapipe==0.10.8
+deepface==0.0.89
+opencv-python-headless==4.8.1.78
+numpy==1.26.2
+python-multipart==0.0.6
+pydantic==2.5.2
+httpx==0.25.2
+# Optional: for full vocal analysis
+# opensmile==2.5.0
+# librosa==0.10.1
+# soundfile==0.12.1

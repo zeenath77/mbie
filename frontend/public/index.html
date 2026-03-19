@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050810" />
+    <meta name="description" content="MBIE — Multimodal Behavioral Intelligence Engine. Real-time AI interview analysis." />
+
+    <title>MBIE — Behavioral Intelligence Engine</title>
+
+    <!-- Preconnect for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Critical path CSS — prevents flash of unstyled content */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #root {
+        height: 100%;
+        width: 100%;
+        background: #050810;
+        color: #e2e8f0;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      /* Loading splash */
+      #splash {
+        position: fixed; inset: 0;
+        background: #050810;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        gap: 16px; z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+      #splash.hidden { opacity: 0; pointer-events: none; }
+      #splash-logo {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 48px; letter-spacing: 8px;
+        color: #63b3ed;
+        text-shadow: 0 0 40px rgba(99,179,237,0.4);
+        animation: splash-pulse 1.5s ease-in-out infinite;
+      }
+      #splash-sub {
+        font-family: 'DM Mono', monospace;
+        font-size: 10px; letter-spacing: 3px;
+        color: #4a5568; text-transform: uppercase;
+      }
+      #splash-bar {
+        width: 200px; height: 2px;
+        background: rgba(99,179,237,0.1); border-radius: 1px; overflow: hidden;
+      }
+      #splash-bar-fill {
+        height: 100%; width: 0%;
+        background: linear-gradient(90deg, #63b3ed, #4fd1c5);
+        border-radius: 1px;
+        animation: load-bar 1.2s ease forwards;
+      }
+      @keyframes splash-pulse {
+        0%,100% { text-shadow: 0 0 30px rgba(99,179,237,0.3); }
+        50%      { text-shadow: 0 0 60px rgba(99,179,237,0.6); }
+      }
+      @keyframes load-bar {
+        from { width: 0%; }
+        to   { width: 100%; }
+      }
+
+      /* Scrollbar styling (global) */
+      ::-webkit-scrollbar { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(99,179,237,0.2); border-radius: 2px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(99,179,237,0.4); }
+
+      /* Selection colour */
+      ::selection { background: rgba(99,179,237,0.25); color: #e2e8f0; }
+    </style>
+  </head>
+  <body>
+    <noscript>MBIE requires JavaScript to run.</noscript>
+
+    <!-- Loading splash (hidden once React mounts) -->
+    <div id="splash">
+      <div id="splash-logo">MBIE</div>
+      <div id="splash-sub">Behavioral Intelligence Engine</div>
+      <div id="splash-bar"><div id="splash-bar-fill"></div></div>
+    </div>
+
+    <div id="root"></div>
+
+    <script>
+      // Hide splash once React has rendered
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const splash = document.getElementById('splash');
+          if (splash) {
+            splash.classList.add('hidden');
+            setTimeout(() => splash.remove(), 500);
+          }
+        }, 1400);
+      });
+    </script>
+  </body>
+</html>
